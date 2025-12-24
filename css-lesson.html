@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emma Codex | Complete CSS Lessons</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+
+        body {
+            background:#f0f4f8;
+            color:#333;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        header {
+           background:linear-gradient(135deg,#0a1aff,#000000);
+            color:white;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a {
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover {
+            text-decoration:underline;
+        }
+
+        .lesson-container {
+            max-width:1000px;
+            margin:20px auto;
+            background:white;
+            padding:50px 40px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+            flex:1;
+        }
+
+        h2 {
+            color:#0a1aff;
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        h3 {
+            color:#0a1aff;
+            margin-top:30px;
+            margin-bottom:15px;
+        }
+
+        p {
+            font-size:16px;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        ul {
+            margin-left:20px;
+            margin-bottom:15px;
+        }
+
+        pre {
+            background:#e0e0e0;
+            padding:15px;
+            border-radius:6px;
+            overflow-x:auto;
+            margin-bottom:15px;
+        }
+
+        textarea {
+            width:100%;
+            padding:10px;
+            font-family:monospace;
+            font-size:14px;
+            margin-top:10px;
+        }
+
+        .preview {
+            border:1px solid #ccc;
+            padding:15px;
+            margin-top:15px;
+            border-radius:6px;
+            background:white;
+        }
+
+        button {
+            margin-top:10px;
+            padding:10px 20px;
+            background:#0a1aff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        button:hover {
+            background:#0000cc;
+        }
+
+        footer {
+            background:linear-gradient(135deg,#0a1aff,#000000);
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Emma Codex</h1>
+    <nav>
+        <a href="homepage.html">Home</a>
+        <a href="learn.html">Course</a>
+        <a href="about.html">About</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<div class="lesson-container">
+    <h2>Complete CSS Course</h2>
+
+    <h3>1. What is CSS?</h3>
+    <p>
+        CSS (Cascading Style Sheets) is used to style HTML elements. 
+        It controls colors, layout, spacing, fonts, and responsiveness of a website.
+    </p>
+
+    <h3>2. Ways to Use CSS</h3>
+    <ul>
+        <li><strong>Inline CSS</strong> – inside HTML tags</li>
+        <li><strong>Internal CSS</strong> – inside a &lt;style&gt; tag</li>
+        <li><strong>External CSS</strong> – separate .css file (best practice)</li>
+    </ul>
+
+    <pre>
+&lt;p style="color:red;"&gt;Inline CSS&lt;/p&gt;
+    </pre>
+
+    <h3>3. CSS Syntax</h3>
+    <p>CSS has three parts: selector, property, and value.</p>
+
+    <pre>
+selector {
+    property: value;
+}
+    </pre>
+
+    <pre>
+p {
+    color: blue;
+    font-size: 18px;
+}
+    </pre>
+
+    <h3>4. Selectors</h3>
+    <ul>
+        <li><strong>Element selector</strong> → p, h1</li>
+        <li><strong>Class selector</strong> → .box</li>
+        <li><strong>ID selector</strong> → #main</li>
+    </ul>
+
+    <pre>
+#title {
+    color: green;
+}
+
+.box {
+    background: lightblue;
+}
+    </pre>
+
+    <h3>5. Colors</h3>
+    <p>CSS supports color names, HEX, RGB.</p>
+
+    <pre>
+color: red;
+color: #0a1aff;
+color: rgb(0, 0, 255);
+    </pre>
+
+    <h3>6. Fonts & Text</h3>
+    <pre>
+font-size: 20px;
+font-family: Arial;
+font-weight: bold;
+text-align: center;
+    </pre>
+
+    <h3>7. Box Model</h3>
+    <p>Every element has:</p>
+    <ul>
+        <li>Content</li>
+        <li>Padding</li>
+        <li>Border</li>
+        <li>Margin</li>
+    </ul>
+
+    <pre>
+.box {
+    padding: 20px;
+    margin: 10px;
+    border: 2px solid black;
+}
+    </pre>
+
+    <h3>8. Width & Height</h3>
+    <pre>
+width: 300px;
+height: 150px;
+    </pre>
+
+    <h3>9. Backgrounds</h3>
+    <pre>
+background-color: black;
+background-image: url("image.jpg");
+    </pre>
+
+    <h3>10. Display & Position</h3>
+    <ul>
+        <li>display: block</li>
+        <li>display: inline</li>
+        <li>display: flex</li>
+    </ul>
+
+    <pre>
+display: flex;
+justify-content: center;
+align-items: center;
+    </pre>
+
+    <h3>11. Flexbox (Very Important)</h3>
+    <pre>
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+    </pre>
+
+    <h3>12. Buttons Styling</h3>
+    <pre>
+button {
+    background: blue;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+    </pre>
+
+    <h3>13. Hover Effects</h3>
+    <pre>
+button:hover {
+    background: black;
+}
+    </pre>
+
+    <h3>14. Responsive Design</h3>
+    <p>Media queries help your site work on phones and laptops.</p>
+
+    <pre>
+@media (max-width: 600px) {
+    body {
+        background: lightgray;
+    }
+}
+    </pre>
+
+    <h3>15. Live Practice</h3>
+    <p>Edit the CSS below and see the effect instantly.</p>
+
+    <textarea id="cssCode" rows="12">
+.box {
+    width: 200px;
+    height: 100px;
+    background: #0a1aff;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    border-radius: 10px;
+}
+    </textarea>
+
+    <button onclick="runCSS()">Run CSS</button>
+
+    <div class="preview">
+        <style id="liveStyle"></style>
+        <div class="box">Emma Codex</div>
+    </div>
+</div>
+
+<script>
+    function runCSS() {
+        const css = document.getElementById("cssCode").value;
+        document.getElementById("liveStyle").innerHTML = css;
+    }
+</script>
+
+<footer>
+    &copy; 2025 Emma Codex. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emma Codex | Complete HTML Lessons</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+        body { background:#f0f4f8; color:#333; display:flex; flex-direction:column; min-height:100vh; }
+
+        header { background:#0a1aff; color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; }
+        nav a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; }
+        nav a:hover { text-decoration:underline; }
+
+        .lesson-container { padding:50px 40px; flex:1; max-width:1000px; margin:20px auto; background:white; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+
+        h2 { color:#0a1aff; margin-bottom:20px; text-align:center; }
+        h3 { color:#0a1aff; margin-top:30px; margin-bottom:15px; }
+        p { margin-bottom:15px; line-height:1.6; font-size:16px; }
+        ul { margin-left:20px; margin-bottom:15px; }
+
+        pre { background:#e0e0e0; padding:15px; border-radius:6px; overflow-x:auto; }
+        code { font-family: monospace; }
+
+        .live-preview { background:white; border:1px solid #ccc; padding:15px; border-radius:6px; margin-top:10px; }
+
+        textarea { width:100%; padding:10px; margin-top:10px; font-family: monospace; font-size:14px; }
+
+        button.run-btn { margin-top:10px; padding:10px 20px; background:#0a1aff; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+        button.run-btn:hover { background:#0000cc; }
+
+        footer { background: linear-gradient(135deg, #0a1aff, #000000); color:white; text-align:center; padding:20px; margin-top:auto; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Emma Codex</h1>
+    <nav>
+        <a href="homepage.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="about.html">About</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<div class="lesson-container">
+    <h2>Complete HTML Course</h2>
+
+    <h3>1. Introduction to HTML</h3>
+    <p>HTML (HyperText Markup Language) is the backbone of all websites. It is used to structure web content using tags, attributes, and elements.</p>
+    <p>Example:</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;This is my first HTML page.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+    <h3>2. HTML Document Structure</h3>
+    <ul>
+        <li><strong>&lt;!DOCTYPE html&gt;</strong>: Declares the document type.</li>
+        <li><strong>&lt;html&gt;</strong>: Root element.</li>
+        <li><strong>&lt;head&gt;</strong>: Metadata, title, CSS/JS links.</li>
+        <li><strong>&lt;body&gt;</strong>: Visible content.</li>
+    </ul>
+
+    <h3>3. Headings and Text</h3>
+    <p>Headings: <code>&lt;h1&gt; to &lt;h6&gt;</code></p>
+    <p>Paragraphs: <code>&lt;p&gt;</code></p>
+    <p>Text formatting: <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code>.</p>
+
+    <h3>4. Lists</h3>
+    <p>Ordered and unordered lists:</p>
+    <pre><code>&lt;ul&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;First&lt;/li&gt;
+  &lt;li&gt;Second&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+
+    <h3>5. Links</h3>
+    <p>Creating hyperlinks:</p>
+    <pre><code>&lt;a href="https://www.emmacodex.com"&gt;Visit Emma Codex&lt;/a&gt;</code></pre>
+
+    <h3>6. Images</h3>
+    <p>Adding images:</p>
+    <pre><code>&lt;img src="image.jpg" alt="Description" /&gt;</code></pre>
+
+    <h3>7. Tables</h3>
+    <p>Displaying tabular data:</p>
+    <pre><code>&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;John&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+
+    <h3>8. Forms</h3>
+    <p>Collecting user input:</p>
+    <pre><code>&lt;form&gt;
+  &lt;label&gt;Name:&lt;/label&gt;
+  &lt;input type="text" name="name"&gt;
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type="email" name="email"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;
+</code></pre>
+
+    <h3>9. Div and Span</h3>
+    <p>Div: block-level container</p>
+    <p>Span: inline container</p>
+    <pre><code>&lt;div style="background:#f0f0f0; padding:10px;"&gt;Block Content&lt;/div&gt;
+&lt;span style="color:red;"&gt;Red Text&lt;/span&gt;
+</code></pre>
+
+    <h3>10. Multimedia</h3>
+    <p>Embedding videos and audio:</p>
+    <pre><code>&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video width="320" height="240" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+</code></pre>
+
+    <h3>11. Semantic HTML</h3>
+    <p>Semantic elements give meaning to the content:</p>
+    <ul>
+        <li>&lt;header&gt;, &lt;footer&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;</li>
+        <li>Improves SEO and accessibility</li>
+    </ul>
+
+    <h3>12. Comments</h3>
+    <p>Adding notes that won’t display:</p>
+    <pre><code>&lt;!-- This is a comment --&gt;</code></pre>
+
+    <h3>13. Live Practice</h3>
+    <p>Try modifying the code below and click Run Code to see it in action:</p>
+    <textarea id="htmlCode" rows="20">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Emma Codex Practice&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to HTML Lessons&lt;/h1&gt;
+  &lt;p&gt;Try editing this paragraph.&lt;/p&gt;
+  &lt;a href="https://www.emmacodex.com"&gt;Visit Emma Codex&lt;/a&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML Basics&lt;/li&gt;
+    &lt;li&gt;CSS Basics&lt;/li&gt;
+    &lt;li&gt;JavaScript Basics&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </textarea>
+    <button class="run-btn" onclick="runHTML()">Run Code</button>
+
+    <div class="live-preview" id="preview"></div>
+</div>
+
+<script>
+    function runHTML() {
+        const code = document.getElementById("htmlCode").value;
+        document.getElementById("preview").innerHTML = code;
+    }
+</script>
+
+<footer>&copy; 2025 Emma Codex. All Rights Reserved.</footer>
+
+</body>
+</html>

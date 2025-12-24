@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emma Codex | HTML Exam</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0a1aff,#000);
+min-height:100vh;
+padding:40px;
+}
+.container{
+background:white;
+max-width:900px;
+margin:auto;
+padding:40px;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+h2{color:#0a1aff;}
+.timer{
+color:red;
+font-weight:bold;
+margin-bottom:20px;
+}
+.question{
+margin-bottom:20px;
+}
+button{
+padding:15px 30px;
+background:#0a1aff;
+color:white;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#0000cc;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>HTML Certification Exam</h2>
+<p class="timer">Time Left: <span id="time">1200</span> seconds</p>
+
+<div id="quiz"></div>
+
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script>
+let questions = [
+{q:"What does HTML stand for?",a:["HyperText Markup Language","HighText Machine Language","Home Tool Markup Language","Hyper Tool Language"],c:0},
+{q:"Which tag defines the root of an HTML document?",a:["<html>","<body>","<head>","<root>"],c:0},
+{q:"Which tag contains metadata?",a:["<head>","<meta>","<title>","<body>"],c:0},
+{q:"Which tag displays visible content?",a:["<body>","<html>","<section>","<main>"],c:0},
+{q:"Which tag creates the largest heading?",a:["<h1>","<h6>","<head>","<title>"],c:0},
+{q:"Which tag creates a paragraph?",a:["<p>","<div>","<span>","<text>"],c:0},
+{q:"Which tag creates a hyperlink?",a:["<a>","<link>","<href>","<url>"],c:0},
+{q:"Which attribute specifies link destination?",a:["href","src","alt","link"],c:0},
+{q:"Which tag inserts an image?",a:["<img>","<image>","<pic>","<src>"],c:0},
+{q:"Which attribute provides image description?",a:["alt","title","src","name"],c:0},
+{q:"Which tag creates unordered list?",a:["<ul>","<ol>","<li>","<list>"],c:0},
+{q:"Which tag creates ordered list?",a:["<ol>","<ul>","<li>","<list>"],c:0},
+{q:"Which tag creates table row?",a:["<tr>","<td>","<th>","<table>"],c:0},
+{q:"Which tag creates table header?",a:["<th>","<td>","<tr>","<thead>"],c:0},
+{q:"Which tag creates a form?",a:["<form>","<input>","<button>","<fieldset>"],c:0},
+{q:"Which input type hides characters?",a:["password","text","hidden","secure"],c:0},
+{q:"Which tag groups block elements?",a:["<div>","<span>","<section>","<group>"],c:0},
+{q:"Which tag groups inline text?",a:["<span>","<div>","<p>","<section>"],c:0},
+{q:"Which tag adds line break?",a:["<br>","<hr>","<lb>","<break>"],c:0},
+{q:"Which syntax is HTML comment?",a:["<!-- comment -->","// comment","/* comment */","# comment"],c:0}
+];
+
+// shuffle
+questions.sort(()=>0.5-Math.random());
+
+let quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`
+<div class="question">
+<p><b>${i+1}. ${q.q}</b></p>
+${q.a.map((opt,j)=>`
+<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>
+`).join("")}
+</div>`;
+});
+
+// timer
+let time=1200;
+let timer=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+if(time<=0) submitExam();
+},1000);
+
+function submitExam(){
+clearInterval(timer);
+let score=0;
+questions.forEach((q,i)=>{
+let ans=document.querySelector(`input[name=q${i}]:checked`);
+if(ans && Number(ans.value)===q.c) score++;
+});
+let percent=(score/questions.length)*100;
+if(percent>=60){
+window.location="certificate_html.html";
+}else{
+alert("You failed ❌ Try again");
+location.reload();
+}
+}
+</script>
+
+</body>
+</html>

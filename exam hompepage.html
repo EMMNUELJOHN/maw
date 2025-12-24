@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emma Codex | Exams</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0a1aff,#000);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+.box{
+background:white;
+padding:40px;
+border-radius:12px;
+width:420px;
+text-align:center;
+}
+h2{color:#0a1aff;}
+button{
+width:100%;
+padding:15px;
+margin:10px 0;
+background:#0a1aff;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#0000cc;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Emma Codex Exams</h2>
+
+<button onclick="go('html')">HTML Exam</button>
+<button onclick="go('css')">CSS Exam</button>
+<button onclick="go('js')">JavaScript Exam</button>
+<button onclick="go('full')">HTML + CSS + JavaScript Exam</button>
+</div>
+
+<script>
+function go(type){
+window.location = type + "_exam.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emma Codex | Full Exam</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0a1aff,#000);
+min-height:100vh;
+padding:40px;
+}
+.container{
+background:white;
+max-width:900px;
+margin:auto;
+padding:40px;
+border-radius:12px;
+}
+.timer{color:red;font-weight:bold;}
+button{
+padding:15px 30px;
+background:#0a1aff;
+color:white;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>HTML + CSS + JavaScript Certification Exam</h2>
+<p class="timer">Time Left: <span id="time">1500</span> seconds</p>
+
+<div id="quiz"></div>
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script>
+let questions=[
+/* HTML */
+{q:"What does HTML stand for?",a:["HyperText Markup Language","Home Tool Language","HighText Language","None"],c:0},
+{q:"Which tag creates a link?",a:["<a>","<link>","<href>","<url>"],c:0},
+{q:"Which tag inserts image?",a:["<img>","<image>","<pic>","<src>"],c:0},
+{q:"Which tag creates form?",a:["<form>","<input>","<fieldset>","<data>"],c:0},
+
+/* CSS */
+{q:"What does CSS stand for?",a:["Cascading Style Sheets","Creative Style Sheets","Computer Style Sheets","Color Sheets"],c:0},
+{q:"Which property changes text color?",a:["color","font-color","text-color","fgcolor"],c:0},
+{q:"How do you select a class?",a:[".class","#class","class","*class"],c:0},
+{q:"Which property adds space inside element?",a:["padding","margin","border","spacing"],c:0},
+
+/* JavaScript */
+{q:"Which keyword declares variable?",a:["let","var","const","All"],c:3},
+{q:"Which outputs to console?",a:["console.log","print","alert","log"],c:0},
+{q:"Which symbol compares value & type?",a:["===","==","=","!="],c:0},
+{q:"Which data type stores true/false?",a:["Boolean","String","Number","Object"],c:0},
+
+/* Mixed */
+{q:"Which language styles webpages?",a:["CSS","HTML","JS","SQL"],c:0},
+{q:"Which language controls behavior?",a:["JavaScript","HTML","CSS","Python"],c:0},
+{q:"Which language structures webpage?",a:["HTML","CSS","JS","PHP"],c:0},
+{q:"Which stores data in browser?",a:["localStorage","file","server","db"],c:0}
+];
+
+questions.sort(()=>0.5-Math.random());
+let quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`
+<p><b>${i+1}. ${q.q}</b></p>
+${q.a.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label><br>`).join("")}
+<br>`;
+});
+
+let time=1500;
+let timer=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+if(time<=0) submitExam();
+},1000);
+
+function submitExam(){
+clearInterval(timer);
+let score=0;
+questions.forEach((q,i)=>{
+let ans=document.querySelector(`input[name=q${i}]:checked`);
+if(ans && Number(ans.value)===q.c) score++;
+});
+let percent=(score/questions.length)*100;
+if(percent>=60){
+window.location="certificate_full.html";
+}else{
+alert("You failed ❌ Try again");
+location.reload();
+}
+}
+</script>
+
+</body>
+</html>

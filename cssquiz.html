@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Quiz | Emma Codex</title>
+<style>
+body{background:linear-gradient(135deg,#0a1aff,#000);font-family:Arial,sans-serif;color:#fff;display:flex;justify-content:center;padding:40px 0;}
+.quiz-box{background:white;color:#333;width:900px;padding:30px;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,0.3);}
+h2{text-align:center;color:#0a1aff;margin-bottom:20px;}
+.question{margin-bottom:15px;}
+button{background:#0a1aff;color:white;padding:14px 30px;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:20px auto;}
+button:hover{background:#0000cc;}
+.timer{color:#0a1aff;font-weight:bold;text-align:center;margin-bottom:20px;font-size:18px;}
+</style>
+</head>
+<body>
+<div class="quiz-box">
+<h2>CSS Quiz</h2>
+<div class="timer" id="timer">Time Left: 10:00</div>
+<button onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<script>
+// LOCK ACCESS IF HTML QUIZ NOT PASSED
+if(localStorage.getItem("htmlPassed")!=="true"){
+    alert("You must pass the HTML quiz first!");
+    window.location.href="html_lesson.html";
+}
+
+// CSS Quiz Questions
+let questions=[
+{q:"What does CSS stand for?",a:"Cascading Style Sheets",options:["Cascading Style Sheets","Colorful Style Sheets","Computer Style Sheets","Creative Style Sheets"]},
+{q:"Which property changes text color?",a:"color",options:["color","background","font-size","text-align"]},
+{q:"Which property changes background color?",a:"background-color",options:["background-color","color","border","margin"]},
+{q:"How do you select an element by ID?",a:"#idName",options:["#idName",".className","elementName","*"]},
+{q:"How do you select an element by class?",a:".className",options:[".className","#idName","elementName","*"]},
+{q:"Which property sets the font size?",a:"font-size",options:["font-size","font-style","text-size","text-style"]},
+{q:"Which property sets font style to italic?",a:"font-style",options:["font-style","font-weight","text-style","font-italic"]},
+{q:"Which property sets element width?",a:"width",options:["width","height","size","length"]},
+{q:"Which property sets element height?",a:"height",options:["height","width","size","length"]},
+{q:"Which property adds space inside element?",a:"padding",options:["padding","margin","border","spacing"]},
+{q:"Which property adds space outside element?",a:"margin",options:["margin","padding","border","spacing"]},
+{q:"Which property adds a border?",a:"border",options:["border","outline","frame","box"]},
+{q:"Which property sets element visibility?",a:"visibility",options:["visibility","display","opacity","show"]},
+{q:"Which property hides an element?",a:"display:none",options:["display:none","visibility:hidden","opacity:0","hide:true"]},
+{q:"Which property aligns text?",a:"text-align",options:["text-align","align","vertical-align","justify"]},
+{q:"Which property sets font weight?",a:"font-weight",options:["font-weight","font-style","text-bold","weight"]},
+{q:"Which property changes link color?",a:"color",options:["color","link-color","background","text-color"]},
+{q:"Which pseudo-class changes style on hover?",a:":hover",options:[":hover",":active",":focus",":click"]},
+{q:"Which property sets element display type?",a:"display",options:["display","position","float","layout"]},
+{q:"Which property floats an element?",a:"float",options:["float","position","display","align"]},
+{q:"Which property sets element position?",a:"position",options:["position","display","float","top"]},
+{q:"Which property sets top spacing?",a:"top",options:["top","margin-top","padding-top","space-top"]},
+{q:"Which property sets left spacing?",a:"left",options:["left","margin-left","padding-left","space-left"]},
+{q:"Which property sets background image?",a:"background-image",options:["background-image","image","bg","src"]},
+{q:"Which property repeats background image?",a:"background-repeat",options:["background-repeat","repeat","repeat-bg","bg-repeat"]},
+{q:"Which property sets background size?",a:"background-size",options:["background-size","size","bg-size","width"]},
+{q:"Which property adds shadow to text?",a:"text-shadow",options:["text-shadow","box-shadow","shadow","font-shadow"]},
+{q:"Which property adds shadow to box?",a:"box-shadow",options:["box-shadow","text-shadow","shadow","border-shadow"]},
+{q:"Which property sets element opacity?",a:"opacity",options:["opacity","visibility","display","transparency"]}
+];
+
+// Attempt limits
+let attempts=0;
+const maxAttempts=3;
+
+// Timer 10 minutes
+let totalTime=10*60;
+const timerEl=document.getElementById("timer");
+let timerInterval=setInterval(()=>{
+    let minutes=Math.floor(totalTime/60);
+    let seconds=totalTime%60;
+    timerEl.innerText=`Time Left: ${minutes}:${seconds<10?'0'+seconds:seconds}`;
+    totalTime--;
+    if(totalTime<0){
+        clearInterval(timerInterval);
+        alert("Time's up! Try again.");
+        attempts++;
+        if(attempts>=maxAttempts){
+            alert("Maximum attempts reached. Returning to lesson.");
+            window.location.href="css_lesson.html";
+        } else {
+            window.location.reload();
+        }
+    }
+},1000);
+
+// Shuffle questions
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];} return array;}
+shuffle(questions);
+
+// Render questions
+const quizBox=document.querySelector(".quiz-box");
+questions.forEach((item,index)=>{
+    const div=document.createElement("div"); div.className="question";
+    let optionsHTML="";
+    shuffle(item.options).forEach(opt=>{optionsHTML+=`<input type="radio" name="q${index}" value="${opt}"> ${opt}<br>`;});
+    div.innerHTML=`${index+1}. ${item.q}<br>${optionsHTML}`;
+    quizBox.insertBefore(div,quizBox.querySelector("button"));
+});
+
+// Submit
+function submitQuiz(){
+    let score=0;
+    questions.forEach((item,index)=>{
+        const selected=document.querySelector(`input[name="q${index}"]:checked`);
+        if(selected && selected.value===item.a) score++;
+    });
+    if(score>=20){
+        localStorage.setItem("cssPassed","true");
+        alert(`✅ PASSED! Score: ${score}/${questions.length}`);
+        window.location.href="js_lesson.html";
+    } else {
+        attempts++;
+        alert(`❌ FAILED! Score: ${score}/${questions.length}. Attempt ${attempts}/${maxAttempts}`);
+        if(attempts>=maxAttempts){
+            alert("Maximum attempts reached. Returning to lesson.");
+            window.location.href="css_lesson.html";
+        } else {
+            window.location.reload();
+        }
+    }
+}
+</script>
+</body>
+</html>

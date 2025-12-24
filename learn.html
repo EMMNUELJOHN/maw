@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emma Codex | Learn Coding</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+        body { background:#f0f4f8; color:#333; display:flex; flex-direction:column; min-height:100vh; }
+
+        header {background:linear-gradient(135deg,#0a1aff,#000000);  color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; }
+        nav a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; }
+        nav a:hover { text-decoration:underline; }
+
+        .sections { display:flex; justify-content:space-around; flex-wrap:wrap; padding:50px 40px; flex:1; }
+        .section-card { background:white; width:300px; padding:30px; margin:15px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.1); text-align:center; }
+        .section-card h3 { color:#0a1aff; margin-bottom:15px; }
+        .section-card p { color:#555; }
+        .section-card button { margin-top:15px; padding:10px 20px; border:none; background:#0a1aff; color:white; border-radius:6px; cursor:pointer; font-weight:bold; }
+        .section-card button:hover { background:#0000cc; }
+
+        footer { background: linear-gradient(135deg, #0a1aff, #000000); color:white; text-align:center; padding:20px; margin-top:auto; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Emma Codex</h1>
+    <nav>
+        <a href="homepage.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<section class="sections">
+    <div class="section-card">
+        <h3>HTML</h3>
+        <p>Learn the structure of web pages and how to create content using HTML.</p>
+        <button onclick="window.location.href='html-lesson.html'">Start HTML</button>
+    </div>
+    <div class="section-card">
+        <h3>CSS</h3>
+        <p>Style your web pages and make them beautiful using CSS.</p>
+        <button onclick="window.location.href='css-lesson.html'">Start CSS</button>
+    </div>
+    <div class="section-card">
+        <h3>JavaScript</h3>
+        <p>Add interactivity and dynamic behavior to your web pages with JavaScript.</p>
+        <button onclick="window.location.href='javascript-lessons.html'">Start JS</button>
+    </div>
+    <div class="section-card">
+        <h3>Exams & Certificates</h3>
+        <p>Take exam, and get your certificate</p>
+        <button onclick="window.location.href='exam hompepage.html'">Take Exam</button>
+    </div>
+</section>
+
+<footer>&copy; 2025 Emma Codex. All Rights Reserved.</footer>
+
+</body>
+</html>

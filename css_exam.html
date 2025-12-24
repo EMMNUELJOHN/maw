@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CSS Certification Exam</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;padding:30px;}
+.box{background:white;padding:30px;border-radius:10px;max-width:900px;margin:auto;box-shadow:0 10px 25px rgba(0,0,0,.2);}
+.timer{color:red;font-weight:bold;}
+button{padding:12px 25px;background:#0a1aff;color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>CSS Certification Exam</h2>
+<p class="timer">Time left: <span id="time">1200</span> seconds</p>
+<div id="quiz"></div>
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script>
+let questions = [
+{q:"What does CSS stand for?",a:["Cascading Style Sheets","Creative Style System","Computer Style Sheets","Colorful Style Sheets"],c:0},
+{q:"Which property changes text color?",a:["color","font-color","text-color","fgcolor"],c:0},
+{q:"Which CSS property controls text size?",a:["font-size","text-size","size","font-style"],c:0},
+{q:"How do you select a class?",a:[".class","#class","class","*class"],c:0},
+{q:"How do you select an ID?",a:["#id",".id","id","*id"],c:0},
+{q:"Which property makes text bold?",a:["font-weight","bold","text-style","font-bold"],c:0},
+{q:"Which unit is relative?",a:["em","px","cm","mm"],c:0},
+{q:"Which property adds space inside elements?",a:["padding","margin","border","spacing"],c:0},
+{q:"Which property adds space outside elements?",a:["margin","padding","border","spacing"],c:0},
+{q:"Which display makes items inline?",a:["inline","block","flex","grid"],c:0},
+{q:"Which display makes elements flexible?",a:["flex","block","inline","grid"],c:0},
+{q:"Which property rounds corners?",a:["border-radius","corner-radius","round","radius"],c:0},
+{q:"Which property hides overflow?",a:["overflow","visibility","display","hidden"],c:0},
+{q:"Which value hides an element?",a:["display:none","visibility:hide","opacity:0","hidden"],c:0},
+{q:"Which property sets background color?",a:["background-color","bgcolor","color","background"],c:0}
+];
+
+// RANDOMIZE
+questions.sort(()=>0.5-Math.random());
+
+let quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`
+<p><b>${i+1}. ${q.q}</b></p>
+${q.a.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label><br>`).join("")}
+<br>`;
+});
+
+// TIMER
+let time=1200;
+let timer=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+if(time<=0) submitExam();
+},1000);
+
+function submitExam(){
+clearInterval(timer);
+let score=0;
+questions.forEach((q,i)=>{
+let ans=document.querySelector(`input[name=q${i}]:checked`);
+if(ans && Number(ans.value)===q.c) score++;
+});
+let percent=(score/questions.length)*100;
+if(percent>=60){
+window.location="certificate_css.html";
+}else{
+alert("You failed ❌ Try again");
+location.reload();
+}
+}
+</script>
+
+</body>
+</html>

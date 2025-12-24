@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Full Stack Certificate</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0a1aff,#000);display:flex;justify-content:center;align-items:center;height:100vh;}
+.cert{background:white;padding:50px;width:900px;border:6px solid gold;border-radius:12px;text-align:center;}
+h1{color:#0a1aff;}
+</style>
+</head>
+<body>
+
+<div class="cert">
+<h1>Certificate of Excellence</h1>
+<p>This certifies that</p>
+<h2 id="name"></h2>
+<p>has successfully passed the</p>
+<h2>HTML, CSS & JavaScript Certification Exam</h2>
+<p>Issued by <b>Emma Codex</b></p>
+<p>January 2025</p>
+</div>
+
+<script>
+document.getElementById("name").innerText =
+localStorage.getItem("username") || "Student";
+</script>
+
+</body>
+</html>

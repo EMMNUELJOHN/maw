@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emma Codex | Certificate</title>
+    <style>
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Times New Roman", serif;
+        }
+
+        body {
+            background:linear-gradient(135deg,#0a1aff,#000000);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .container {
+            background:#ffffff;
+            padding:40px;
+            width:900px;
+            border-radius:15px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align:center;
+            color:#0a1aff;
+            margin-bottom:10px;
+        }
+
+        .subtitle {
+            text-align:center;
+            font-size:18px;
+            margin-bottom:30px;
+            color:#555;
+        }
+
+        .form-section {
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        input, select {
+            padding:10px;
+            width:250px;
+            margin:10px;
+            border-radius:5px;
+            border:1px solid #ccc;
+            font-size:16px;
+        }
+
+        button {
+            padding:12px 25px;
+            background:#0a1aff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover {
+            background:#0000cc;
+        }
+
+        /* CERTIFICATE */
+        .certificate {
+            display:none;
+            margin-top:40px;
+            border:8px solid #0a1aff;
+            padding:40px;
+            text-align:center;
+            position:relative;
+        }
+
+        .certificate h2 {
+            font-size:40px;
+            margin-bottom:10px;
+            color:#000;
+        }
+
+        .certificate h3 {
+            font-size:22px;
+            margin-bottom:20px;
+            font-weight:normal;
+        }
+
+        .student-name {
+            font-size:34px;
+            font-weight:bold;
+            margin:20px 0;
+            color:#0a1aff;
+        }
+
+        .course-name {
+            font-size:22px;
+            margin-bottom:20px;
+        }
+
+        .description {
+            font-size:18px;
+            margin-bottom:30px;
+            line-height:1.6;
+        }
+
+        .footer {
+            display:flex;
+            justify-content:space-between;
+            margin-top:50px;
+        }
+
+        .sign {
+            text-align:center;
+        }
+
+        .sign hr {
+            width:200px;
+            margin:10px auto;
+        }
+
+        .logo {
+            position:absolute;
+            top:20px;
+            right:30px;
+            font-weight:bold;
+            color:#0a1aff;
+            font-size:18px;
+        }
+
+        @media print {
+            body {
+                background:white;
+            }
+            button, .form-section {
+                display:none;
+            }
+            .certificate {
+                display:block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Emma Codex</h1>
+    <div class="subtitle">Certificate of Completion</div>
+
+    <!-- FORM -->
+    <div class="form-section">
+        <input type="text" id="studentName" placeholder="Enter your full name">
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="HTML">HTML Fundamentals</option>
+            <option value="CSS">CSS Styling</option>
+            <option value="JavaScript">JavaScript Programming</option>
+        </select>
+        <br>
+        <button onclick="generateCertificate()">Generate Certificate</button>
+        <button onclick="window.print()">Print / Download</button>
+    </div>
+
+    <!-- CERTIFICATE -->
+    <div class="certificate" id="certificate">
+        <div class="logo">Emma Codex</div>
+
+        <h2>Certificate of Completion</h2>
+        <h3>This is proudly presented to</h3>
+
+        <div class="student-name" id="certName">Student Name</div>
+
+        <div class="course-name">
+            For successfully completing the course:
+            <strong id="certCourse"></strong>
+        </div>
+
+        <div class="description">
+            This certificate recognizes dedication, discipline, and successful completion
+            of structured learning in web development under the Emma Codex learning platform.
+            The recipient has demonstrated understanding and practical skills in the course.
+        </div>
+
+        <div class="footer">
+            <div class="sign">
+                <hr>
+                <strong>Emmanuel John</strong><br>
+                Founder & Producer<br>
+                Emma Codex
+            </div>
+
+            <div class="sign">
+                <hr>
+                <span id="date"></span><br>
+                Date Issued
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateCertificate() {
+        const name = document.getElementById("studentName").value;
+        const course = document.getElementById("course").value;
+
+        if (name === "" || course === "") {
+            alert("Please enter your name and select a course.");
+            return;
+        }
+
+        document.getElementById("certName").innerText = name;
+        document.getElementById("certCourse").innerText = course;
+        document.getElementById("certificate").style.display = "block";
+
+        const today = new Date();
+        document.getElementById("date").innerText = today.toDateString();
+    }
+</script>
+
+</body>
+</html>

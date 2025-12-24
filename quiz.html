@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emma Codex | Final Quiz</title>
+<style>
+body{
+    background:linear-gradient(135deg,#0a1aff,#000000);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 0;
+    color:#333;
+}
+.quiz-box{
+    background:white;
+    width:900px;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+h2{
+    text-align:center;
+    color:#0a1aff;
+    margin-bottom:20px;
+}
+.section-title{
+    font-weight:bold;
+    margin:25px 0 10px;
+    color:#000;
+}
+.question{
+    margin-bottom:15px;
+}
+button{
+    background:#0a1aff;
+    color:white;
+    padding:14px 30px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    display:block;
+    margin:30px auto 0;
+}
+button:hover{ background:#0000cc; }
+.timer{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#0a1aff;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+<h2>Final Web Development Quiz</h2>
+<div class="timer" id="timer">Time Remaining: 25:00 | Attempts Left: 3</div>
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<script>
+// ===== ATTEMPTS MANAGEMENT =====
+let attempts = localStorage.getItem("quizAttempts");
+if(attempts === null) { attempts = 3; localStorage.setItem("quizAttempts", attempts); }
+if(attempts <= 0){ alert("No attempts left. Exam locked."); window.location.href="learn.html"; }
+
+// ===== TIMER =====
+let timeLeft = 25*60;
+const timerDiv = document.getElementById("timer");
+let timerInterval = setInterval(()=>{
+    const minutes = Math.floor(timeLeft/60);
+    const seconds = timeLeft % 60;
+    timerDiv.innerText = `Time Remaining: ${minutes}:${seconds<10?"0":""}${seconds} | Attempts Left: ${attempts}`;
+    timeLeft--;
+    if(timeLeft<0){ clearInterval(timerInterval); alert("⏰ Time is up! Exam failed."); failExam(); }
+},1000);
+
+// ===== QUESTIONS DATA =====
+let questions = [
+{q:"What does HTML stand for?", a:"HyperText Markup Language", options:["HyperText Markup Language","HighText Machine Language"]},
+{q:"Which tag creates a hyperlink?", a:"<a>", options:["<a>","<link>"]},
+{q:"Which tag is used for the largest heading?", a:"<h1>", options:["<h1>","<h6>"]},
+{q:"Which attribute provides alternative text for images?", a:"alt", options:["alt","title"]},
+{q:"Which tag creates an ordered list?", a:"<ol>", options:["<ul>","<ol>"]},
+{q:"Which tag is used to create a table row?", a:"<tr>", options:["<tr>","<td>"]},
+{q:"Which HTML element contains metadata?", a:"<head>", options:["<head>","<body>"]},
+{q:"Which tag is used for line breaks?", a:"<br>", options:["<br>","<hr>"]},
+{q:"Which attribute specifies a unique identifier?", a:"id", options:["class","id"]},
+{q:"Which tag embeds a video?", a:"<video>", options:["<video>","<media>"]},
+{q:"What does CSS stand for?", a:"Cascading Style Sheets", options:["Cascading Style Sheets","Creative Style System"]},
+{q:"Which property changes text color?", a:"color", options:["color","background"]},
+{q:"Which symbol selects a class?", a:".", options:["#","."]},
+{q:"Which property controls font size?", a:"font-size", options:["font-size","text-style"]},
+{q:"Which CSS layout system is flexible?", a:"flexbox", options:["flexbox","float"]},
+{q:"Which property centers text?", a:"text-align", options:["text-align","align"]},
+{q:"Which unit is relative to screen size?", a:"%", options:["px","%"]},
+{q:"Which property adds space inside an element?", a:"padding", options:["margin","padding"]},
+{q:"Which property rounds corners?", a:"border-radius", options:["border-radius","corner"]},
+{q:"Which keyword applies styles to all elements?", a:"*", options:["*","all"]},
+{q:"Which keyword declares a variable?", a:"var", options:["var","define"]},
+{q:"Which function displays a popup?", a:"alert()", options:["alert()","popup()"]},
+{q:"How do you write a comment?", a:"// comment", options:["// comment","## comment"]},
+{q:"Which method selects by ID?", a:"getElementById()", options:["getElementById()","querySelectorAll()"]},
+{q:"Which operator compares values?", a:"==", options:["==","="]},
+{q:"Which keyword creates a function?", a:"function", options:["function","method"]},
+{q:"Which loop repeats code?", a:"for", options:["for","repeat"]},
+{q:"Which event runs on click?", a:"onclick", options:["onclick","onload"]},
+{q:"Which object stores data in browser?", a:"localStorage", options:["localStorage","database"]},
+{q:"Where is JavaScript written?", a:"<script>", options:["<script>","<style>"]}
+];
+
+// ===== SHUFFLE FUNCTION =====
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];} return array;}
+
+// ===== LOAD RANDOMIZED QUIZ =====
+function loadQuiz(){
+    shuffle(questions);
+    const quizBox=document.querySelector(".quiz-box");
+    quizBox.querySelectorAll(".question,.section-title").forEach(el=>el.remove());
+    let sectionCount={HTML:0,CSS:0,JS:0};
+    questions.forEach((item,index)=>{
+        let section=index<10?"HTML":index<20?"CSS":"JS";
+        if(sectionCount[section]===0){
+            const div=document.createElement("div");
+            div.className="section-title"; div.innerText=`${section} Questions`; quizBox.insertBefore(div,quizBox.querySelector("button"));
+            sectionCount[section]++;
+        }
+        const divQ=document.createElement("div"); divQ.className="question";
+        divQ.innerHTML=`${index+1}. ${item.q}<br>
+        <input type="radio" name="q${index+1}" value="${item.options[0]}"> ${item.options[0]}<br>
+        <input type="radio" name="q${index+1}" value="${item.options[1]}"> ${item.options[1]}<br>`;
+        quizBox.insertBefore(divQ,quizBox.querySelector("button"));
+    });
+}
+
+// ===== SUBMIT QUIZ =====
+function submitQuiz(){
+    clearInterval(timerInterval);
+    let score=0;
+    questions.forEach((item,index)=>{
+        const selected=document.querySelector(`input[name="q${index+1}"]:checked`);
+        if(selected && selected.value===item.a) score++;
+    });
+    if(score>=21){ localStorage.setItem("quizPassed","true"); alert(`✅ PASSED! Score: ${score}/30`); window.location.href="certificate.html"; }
+    else { alert(`❌ FAILED! Score: ${score}/30. You need at least 21.`); failExam(); }
+}
+
+// ===== FAIL EXAM =====
+function failExam(){
+    attempts--;
+    localStorage.setItem("quizAttempts",attempts);
+    if(attempts<=0){ alert("🚫 No attempts left. Exam locked."); window.location.href="learn.html"; }
+    else{
+        if(confirm("You failed. Try again with new questions?")){
+            timeLeft=25*60; loadQuiz();
+        } else { window.location.href="learn.html"; }
+    }
+}
+
+// INITIAL LOAD
+loadQuiz();
+</script>
+
+</body>
+</html>

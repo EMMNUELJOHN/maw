@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Certificate</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0a1aff,#000);display:flex;justify-content:center;align-items:center;height:100vh;}
+.cert{background:white;padding:50px;width:800px;border:6px solid #0a1aff;border-radius:12px;text-align:center;}
+h1{color:#0a1aff;}
+</style>
+</head>
+<body>
+
+<div class="cert">
+<h1>Certificate of Achievement</h1>
+<p>This certifies that</p>
+<h2 id="name"></h2>
+<p>has successfully passed the</p>
+<h2>CSS Certification Exam</h2>
+<p>Issued by Emma Codex</p>
+<p>January 2025</p>
+</div>
+
+<script>
+document.getElementById("name").innerText =
+localStorage.getItem("username") || "Student";
+</script>
+
+</body>
+</html>

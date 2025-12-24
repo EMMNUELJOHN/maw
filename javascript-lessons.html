@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emma Codex | Complete JavaScript Lessons</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+
+        body {
+            background:#f0f4f8;
+            color:#333;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        header {
+            background:linear-gradient(135deg,#0a1aff,#000000);
+            color:white;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a {
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+        nav a:hover {
+            text-decoration:underline;
+        }
+
+        .lesson-container {
+            max-width:1000px;
+            margin:20px auto;
+            background:white;
+            padding:50px 40px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+            flex:1;
+        }
+
+        h2 {
+            color:#0a1aff;
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        h3 {
+            color:#0a1aff;
+            margin-top:30px;
+            margin-bottom:15px;
+        }
+
+        p {
+            font-size:16px;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        ul {
+            margin-left:20px;
+            margin-bottom:15px;
+        }
+
+        pre {
+            background:#e0e0e0;
+            padding:15px;
+            border-radius:6px;
+            overflow-x:auto;
+            margin-bottom:15px;
+        }
+
+        textarea {
+            width:100%;
+            padding:10px;
+            font-family:monospace;
+            font-size:14px;
+            margin-top:10px;
+        }
+
+        button {
+            margin-top:10px;
+            padding:10px 20px;
+            background:#0a1aff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        button:hover {
+            background:#0000cc;
+        }
+
+        .output {
+            background:#f9f9f9;
+            border:1px solid #ccc;
+            padding:15px;
+            border-radius:6px;
+            margin-top:15px;
+        }
+
+        footer {
+            background:linear-gradient(135deg,#0a1aff,#000000);
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Emma Codex</h1>
+    <nav>
+        <a href="homepage.html">Home</a>
+        <a href="learn.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<div class="lesson-container">
+    <h2>Complete JavaScript Course</h2>
+
+    <h3>1. What is JavaScript?</h3>
+    <p>
+        JavaScript is a programming language used to make websites interactive.
+        It allows you to respond to user actions, change content, validate forms,
+        and build real web applications.
+    </p>
+
+    <h3>2. How JavaScript Works</h3>
+    <p>
+        JavaScript runs in the browser and can interact with HTML and CSS.
+    </p>
+
+    <pre>
+&lt;script&gt;
+  alert("Hello World");
+&lt;/script&gt;
+    </pre>
+
+    <h3>3. Variables</h3>
+    <p>Variables store data.</p>
+
+    <pre>
+let name = "Emma Codex";
+let age = 20;
+    </pre>
+
+    <h3>4. Data Types</h3>
+    <ul>
+        <li>String → "Hello"</li>
+        <li>Number → 10</li>
+        <li>Boolean → true / false</li>
+        <li>Array → [1,2,3]</li>
+        <li>Object → {name:"John"}</li>
+    </ul>
+
+    <h3>5. Functions</h3>
+    <pre>
+function greet() {
+    alert("Welcome to Emma Codex!");
+}
+    </pre>
+
+    <button onclick="greet()">Run Function</button>
+
+    <h3>6. Events</h3>
+    <p>JavaScript reacts to user actions like clicks.</p>
+
+    <pre>
+button.onclick = function() {
+    alert("Button clicked!");
+}
+    </pre>
+
+    <button onclick="alert('Button clicked!')">Click Me</button>
+
+    <h3>7. DOM Manipulation</h3>
+    <p>JavaScript can change HTML content.</p>
+
+    <pre>
+document.getElementById("demo").innerText = "Changed!";
+    </pre>
+
+    <button onclick="changeText()">Change Text</button>
+    <div class="output" id="demo">Original Text</div>
+
+    <h3>8. Conditions</h3>
+    <pre>
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+    </pre>
+
+    <h3>9. Loops</h3>
+    <pre>
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+    </pre>
+
+    <h3>10. Arrays</h3>
+    <pre>
+let languages = ["HTML", "CSS", "JavaScript"];
+    </pre>
+
+    <h3>11. Forms & Input</h3>
+    <p>JavaScript can read user input.</p>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="showName()">Submit</button>
+
+    <div class="output" id="nameOutput"></div>
+
+    <h3>12. Live JavaScript Playground</h3>
+    <p>Write JavaScript below and run it.</p>
+
+    <textarea id="jsCode" rows="12">
+let message = "Hello from Emma Codex!";
+document.getElementById("playgroundOutput").innerText = message;
+    </textarea>
+
+    <button onclick="runJS()">Run JavaScript</button>
+
+    <div class="output" id="playgroundOutput"></div>
+
+    <h3>13. Why Learn JavaScript?</h3>
+    <ul>
+        <li>Build interactive websites</li>
+        <li>Create web apps</li>
+        <li>Learn frameworks like React, Vue, Node.js</li>
+        <li>Become a full-stack developer</li>
+    </ul>
+</div>
+
+<footer>
+    &copy; 2025 Emma Codex. All Rights Reserved.
+</footer>
+
+<script>
+    function greet() {
+        alert("Welcome to Emma Codex!");
+    }
+
+    function changeText() {
+        document.getElementById("demo").innerText = "Text changed with JavaScript!";
+    }
+
+    function showName() {
+        let name = document.getElementById("username").value;
+        document.getElementById("nameOutput").innerText = "Welcome, " + name + "!";
+    }
+
+    function runJS() {
+        try {
+            eval(document.getElementById("jsCode").value);
+        } catch (e) {
+            alert("Error in your JavaScript code");
+        }
+    }
+</script>
+
+</body>
+</html>

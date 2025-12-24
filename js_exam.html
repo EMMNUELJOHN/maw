@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Certification Exam</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;padding:30px;}
+.box{background:white;padding:30px;border-radius:10px;max-width:900px;margin:auto;}
+.timer{color:red;font-weight:bold;}
+button{padding:12px 25px;background:#0a1aff;color:white;border:none;border-radius:6px;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>JavaScript Certification Exam</h2>
+<p class="timer">Time left: <span id="time">1200</span> seconds</p>
+<div id="quiz"></div>
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script>
+let questions = [
+{q:"Which keyword declares a variable?",a:["let","var","const","All"],c:3},
+{q:"Which symbol ends a statement?",a:[";"," :",".",","],c:0},
+{q:"Which function prints to console?",a:["console.log","print","log","alert"],c:0},
+{q:"Which data type is true/false?",a:["Boolean","String","Number","Object"],c:0},
+{q:"How do you write a function?",a:["function myFunc()","def myFunc()","func myFunc()","create myFunc()"],c:0},
+{q:"Which operator compares value & type?",a:["===","==","=","!="],c:0},
+{q:"Which keyword runs code if condition is true?",a:["if","for","while","switch"],c:0},
+{q:"Which loop repeats a fixed number of times?",a:["for","while","do-while","if"],c:0},
+{q:"Which keyword stops a loop?",a:["break","stop","exit","end"],c:0},
+{q:"Which keyword skips an iteration?",a:["continue","skip","pass","next"],c:0},
+{q:"How do you select element by ID?",a:["getElementById","querySelectorAll","getById","selectId"],c:0},
+{q:"Which stores data in browser?",a:["localStorage","session","cookie","file"],c:0},
+{q:"Which keyword defines constant?",a:["const","let","var","static"],c:0},
+{q:"Which event fires on click?",a:["onclick","onpress","onhit","onmouse"],c:0},
+{q:"Which method converts string to number?",a:["Number()","parse()","toInt()","int()"],c:0}
+];
+
+// same engine as before
+questions.sort(()=>0.5-Math.random());
+let quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`
+<p><b>${i+1}. ${q.q}</b></p>
+${q.a.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label><br>`).join("")}
+<br>`;
+});
+
+let time=1200;
+let timer=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+if(time<=0) submitExam();
+},1000);
+
+function submitExam(){
+clearInterval(timer);
+let score=0;
+questions.forEach((q,i)=>{
+let ans=document.querySelector(`input[name=q${i}]:checked`);
+if(ans && Number(ans.value)===q.c) score++;
+});
+let percent=(score/questions.length)*100;
+if(percent>=60){
+window.location="certificate_js.html";
+}else{
+alert("You failed ❌ Try again");
+location.reload();
+}
+}
+</script>
+
+</body>
+</html>
